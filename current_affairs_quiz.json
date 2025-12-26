@@ -1,0 +1,125 @@
+{
+  "generated_at": "2025-12-26T19:27:29.501026+00:00",
+  "difficulty": "HARD",
+  "scope": "GLOBAL",
+  "question_count": 9,
+  "questions": [
+    {
+      "category": "Politics",
+      "question": "What did Indian Prime Minister Narendra Modi express pride in during his speech at the Rashtriya Prerna Sthal?",
+      "options": [
+        "Implementing new health reforms",
+        "Tearing down the wall of Article 370",
+        "Launching a new space program",
+        "Strengthening ties with neighboring countries"
+      ],
+      "correct_answer": "Tearing down the wall of Article 370",
+      "explanation": "Modi emphasized the BJP\u2019s achievement in revoking Article 370, which granted special status to Jammu and Kashmir, during a ceremony in Lucknow.",
+      "image_prompt": "Narendra Modi speaking at a public event"
+    },
+    {
+      "category": "International Relations",
+      "question": "What condition did Israeli officials state must be met before rebuilding Gaza?",
+      "options": [
+        "International aid must be received",
+        "Hamas must be defeated",
+        "The Palestinian Authority must govern",
+        "A peace treaty must be signed"
+      ],
+      "correct_answer": "Hamas must be defeated",
+      "explanation": "Israeli officials have insisted that reconstruction in Gaza will not occur until Hamas is defeated and all hostages are returned.",
+      "image_prompt": "Demonstrators protesting outside a government building"
+    },
+    {
+      "category": "Finance",
+      "question": "What recent legal action was taken by nearly 20,000 immigrant truckers in California?",
+      "options": [
+        "Filings for bankruptcy",
+        "Class-action lawsuit against the DMV",
+        "Demands for higher wages",
+        "Protests for better working conditions"
+      ],
+      "correct_answer": "Class-action lawsuit against the DMV",
+      "explanation": "Immigrant truckers filed a lawsuit due to the risk of having their commercial driver's licenses revoked by the California DMV.",
+      "image_prompt": "A courtroom scene with lawyers and plaintiffs"
+    },
+    {
+      "category": "Environment",
+      "question": "What did Union Home Minister Amit Shah claim to be the root cause of many diseases?",
+      "options": [
+        "Air pollution",
+        "Water contamination",
+        "Chemical fertilizers",
+        "Deforestation"
+      ],
+      "correct_answer": "Chemical fertilizers",
+      "explanation": "Shah highlighted the health risks associated with chemical fertilizers and advocated for natural farming as a solution.",
+      "image_prompt": "A farmer working in a field"
+    },
+    {
+      "category": "Technology",
+      "question": "What significant regulatory change did Hong Kong recently implement concerning cryptocurrency?",
+      "options": [
+        "Banned all cryptocurrency transactions",
+        "Introduced a new taxation system on crypto profits",
+        "Expanded licensing for dealers and custodians",
+        "Launched a government-owned cryptocurrency"
+      ],
+      "correct_answer": "Expanded licensing for dealers and custodians",
+      "explanation": "Hong Kong has tightened rules for cryptocurrency dealers and custodians, aiming to create a more trustworthy ecosystem for global investors.",
+      "image_prompt": "A digital representation of cryptocurrency trading"
+    },
+    {
+      "category": "Society",
+      "question": "What did Calgary police charge a man with following a joint investigation into animal abuse?",
+      "options": [
+        "Trespassing",
+        "Assault",
+        "Multiple counts of animal abuse",
+        "Theft of livestock"
+      ],
+      "correct_answer": "Multiple counts of animal abuse",
+      "explanation": "A 41-year-old man was charged after an investigation unveiled several incidents of animal abuse, which raised significant community concern.",
+      "image_prompt": "Police and animal welfare officers at a crime scene"
+    },
+    {
+      "category": "Health",
+      "question": "What did King Charles III emphasize in his Christmas message?",
+      "options": [
+        "The importance of family gatherings",
+        "Advocating for environmental sustainability",
+        "Peace and reconciliation",
+        "Economic stability for all"
+      ],
+      "correct_answer": "Peace and reconciliation",
+      "explanation": "King Charles III called for compassion and reconciliation amid global divisions in his Christmas address.",
+      "image_prompt": "King Charles III delivering a speech"
+    },
+    {
+      "category": "Crime",
+      "question": "What did a Winnipeg man livestream while threatening individuals on Christmas Eve?",
+      "options": [
+        "Setting a fire",
+        "Waving a vintage firearm",
+        "Breaking into a store",
+        "Harassing holiday shoppers"
+      ],
+      "correct_answer": "Waving a vintage firearm",
+      "explanation": "A suspect was taken into custody after livestreaming threats and displaying a firearm, alarming viewers and prompting police action.",
+      "image_prompt": "A person livestreaming video with a firearm visible"
+    },
+    {
+      "category": "Military",
+      "question": "What recent display of progress did North Korea showcase regarding its military capabilities?",
+      "options": [
+        "A new fighter jet",
+        "Nuclear-powered submarine construction",
+        "Advanced missile technology",
+        "Nuclear test results"
+      ],
+      "correct_answer": "Nuclear-powered submarine construction",
+      "explanation": "North Korea revealed images of a nearly complete nuclear-powered submarine, highlighting its military advancements amid rising tensions.",
+      "image_prompt": "A military submarine under construction"
+    }
+  ]
+}
