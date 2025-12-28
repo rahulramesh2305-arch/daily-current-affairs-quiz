@@ -1,81 +1,124 @@
-# ==============================
-# quiz_app.py — DAILY QUIZ UI
-# ==============================
-
-import json
 import streamlit as st
+import json
 from datetime import datetime
 
-st.set_page_config(page_title="Daily Current Affairs Quiz", layout="centered")
-
-# ------------------------------
-# Load quiz
-# ------------------------------
-
-@st.cache_data
-def load_quiz():
-    with open("current_affairs_quiz.json", "r") as f:
-        return json.load(f)
-
-quiz = load_quiz()
-
-st.title("📰 Daily Current Affairs Quiz")
-st.caption(f"📅 {quiz['generated_at'][:10]} • 🌍 {quiz['scope']} • 🔥 {quiz['difficulty']}")
-
-questions = quiz["questions"]
-
-# ------------------------------
-# Session state
-# ------------------------------
-
-if "index" not in st.session_state:
-    st.session_state.index = 0
-    st.session_state.score = 0
-    st.session_state.answers = {}
-
-q = questions[st.session_state.index]
-
-st.markdown(f"### Q{st.session_state.index + 1}. ({q['category']})")
-st.write(q["question"])
-
-choice = st.radio(
-    "Select your answer:",
-    q["options"],
-    key=f"q_{st.session_state.index}"
+# -----------------------------
+# PAGE CONFIG
+# -----------------------------
+st.set_page_config(
+    page_title="Daily Current Affairs Quiz",
+    page_icon="📰",
+    layout="centered"
 )
 
-# ------------------------------
-# Submit
-# ------------------------------
+st.title("📰 Daily Current Affairs Quiz")
+st.caption(f"Quiz of the Day — {datetime.utcnow().strftime('%d %B %Y')}")
 
-if st.button("Submit"):
-    correct = q["correct_answer"]
+# -----------------------------
+# LOAD QUIZ DATA
+# -----------------------------
+QUIZ_FILE = "current_affairs_quiz.json"
 
-    if choice == correct:
-        st.success("✅ Correct!")
-        st.session_state.score += 1
-    else:
-        st.error(f"❌ Incorrect. Correct answer: **{correct}**")
+try:
+    with open(QUIZ_FILE, "r", encoding="utf-8") as f:
+        quiz = json.load(f)
+except FileNotFoundError:
+    st.error("Quiz file not found. Please generate today's quiz first.")
+    st.stop()
 
-    st.info(q["explanation"])
-    st.session_state.answers[st.session_state.index] = choice
+questions = quiz.get("questions", [])
 
-    if st.session_state.index < len(questions) - 1:
-        st.session_state.index += 1
-        st.rerun()
+if not questions:
+    st.warning("No questions available for today.")
+    st.stop()
 
-# ------------------------------
-# Finish
-# ------------------------------
+# -----------------------------
+# SESSION STATE INIT
+# -----------------------------
+if "q_index" not in st.session_state:
+    st.session_state.q_index = 0
 
-if st.session_state.index == len(questions) - 1:
-    st.markdown("---")
+if "selected_answer" not in st.session_state:
+    st.session_state.selected_answer = None
+
+if "submitted" not in st.session_state:
+    st.session_state.submitted = False
+
+if "score" not in st.session_state:
+    st.session_state.score = 0
+
+# -----------------------------
+# END OF QUIZ
+# -----------------------------
+if st.session_state.q_index >= len(questions):
+    st.success("🎉 Quiz completed!")
     st.markdown(
-        f"### 🏁 Final Score: **{st.session_state.score} / {len(questions)}**"
+        f"""
+        ### 📊 Your Score  
+        **{st.session_state.score} / {len(questions)}**
+        """
     )
 
-    if st.button("Restart"):
-        st.session_state.index = 0
+    st.progress(st.session_state.score / len(questions))
+
+    if st.button("🔁 Restart Quiz"):
+        st.session_state.q_index = 0
+        st.session_state.selected_answer = None
+        st.session_state.submitted = False
         st.session_state.score = 0
-        st.session_state.answers = {}
         st.rerun()
+
+    st.stop()
+
+# -----------------------------
+# CURRENT QUESTION
+# -----------------------------
+q = questions[st.session_state.q_index]
+
+st.markdown(f"### Question {st.session_state.q_index + 1} of {len(questions)}")
+st.markdown(f"**Category:** {q['category']}")
+
+st.write(q["question"])
+
+# -----------------------------
+# ANSWER OPTIONS
+# -----------------------------
+st.session_state.selected_answer = st.radio(
+    "Choose one option:",
+    q["options"],
+    index=None,
+    key=f"radio_{st.session_state.q_index}"
+)
+
+# -----------------------------
+# SUBMIT ANSWER
+# -----------------------------
+if st.button("✅ Submit Answer", disabled=st.session_state.submitted):
+    if st.session_state.selected_answer is None:
+        st.warning("Please select an answer first.")
+    else:
+        st.session_state.submitted = True
+
+        if st.session_state.selected_answer == q["correct_answer"]:
+            st.success("✅ Correct!")
+            st.session_state.score += 1
+        else:
+            st.error(f"❌ Wrong! Correct answer: **{q['correct_answer']}**")
+
+# -----------------------------
+# EXPLANATION + NEXT
+# -----------------------------
+if st.session_state.submitted:
+    st.markdown("### 📰 What actually happened")
+    st.write(q["explanation"])
+
+    st.markdown("---")
+
+    if st.button("➡️ Next Question"):
+        st.session_state.q_index += 1
+        st.session_state.selected_answer = None
+        st.session_state.submitted = False
+        st.rerun()
+
+
+
